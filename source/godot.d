@@ -303,7 +303,7 @@ struct GDWriter(Writer) {
 			indent();
 			{
 				foreach(key, id; maskItems) {
-					addIndented("%s: %d,", Export.quote(key), tooBig ? id : 1 << id);
+					addIndented("%s: %u,", Export.quote(key), tooBig ? id : 1L << id);
 				}
 			}
 			unindent();
