@@ -85,6 +85,11 @@ struct GDWriter(Writer) {
 		indent();
 		foreach(ref item; seq.dialog) {
 			addIndentation();
+			// Never seen, but add a line for debugging
+			if(item.unreachable) {
+				addLine("# Unreachable: %d", item.id);
+				continue;
+			}
 			bool hasCond = item.conditions.length > 0;
 			bool hasEffect = item.effects.length > 0;
 			bool hasControlFlow = !item.isTrivialControlFlow();
@@ -132,6 +137,10 @@ struct GDWriter(Writer) {
 			}
 			if(item.options.length) {
 				add(".with_options(%s)", item.options);
+			}
+			// Need to encode [otherwise] at runtime for options
+			if(item.otherwise && item.isOption()) {
+				add(".with_otherwise()");
 			}
 			addLine(",");
 		}
