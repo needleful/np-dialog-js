@@ -406,6 +406,9 @@ struct GDWriter(Writer) {
 					Export.quote(dv), localVarReplacements[dv]);
 			}
 			addLabelFound(label);
+			foreach(dv, _; varsUsed) {
+				localVarReplacements.remove(dv);
+			}
 			unindent();
 		}
 		addIndented("return NPDialogFound.invalid()");
