@@ -292,6 +292,9 @@ struct GDWriter(Writer) {
 		}
 		localVarReplacements["_args"] = "_args";
 		bool tooBig = maskItems.length >= 64;
+		ulong mask(ulong p_id) {
+			return 1L << p_id;
+		}
 		if(maskItems.length) {
 			if(tooBig) {
 				addIndented("var argSet: Array[int] = []");
@@ -303,7 +306,7 @@ struct GDWriter(Writer) {
 			indent();
 			{
 				foreach(key, id; maskItems) {
-					addIndented("%s: %u,", Export.quote(key), tooBig ? id : 1L << id);
+					addIndented("%s: %u,", Export.quote(key), tooBig ? id : mask(id));
 				}
 			}
 			unindent();
@@ -389,7 +392,7 @@ struct GDWriter(Writer) {
 					else {
 						ulong result;
 						foreach(i; usedVars) {
-							result = result | 1<<i;
+							result = result | mask(i);
 						}
 						add("matches(%d, argMask)", result);
 					}
