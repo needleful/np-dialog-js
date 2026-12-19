@@ -10,6 +10,12 @@ import np.dialog.javascript;
 import np.dialog.parser;
 import np.dialog.tokenizer;
 
+// TODO: special function to define constants and functions, like
+// [define: fn | [a b c -> [ [$a + $b] - $c] ] ]
+// [define: x | 20]
+// These would be constants available throughout the file as top-level names,
+//	replacing anything that would normally read the ctx variable.
+
 void main(string[] args)
 {
 	testTypes();
