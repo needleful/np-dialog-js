@@ -16,6 +16,10 @@ import np.dialog.tokenizer;
 // These would be constants available throughout the file as top-level names,
 //	replacing anything that would normally read the ctx variable.
 
+// TODO: void functions this is pissing me off.
+// Right now, I have to call [do: [_ -> [void function] | #true]]
+// Have something like [. void function]
+
 void main(string[] args)
 {
 	testTypes();
